@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Neural Health Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<header class="navbar">
+    <div class="logo">
+    <img src="{{ url_for('static', filename='logo.svg') }}">
+    <span class="brand-title">Neural Health Analytics</span>
+</div>
+
+    <nav>
+        <a class="active" href="/">Home</a>
+        <a href="/module1">Module 1</a>
+        <a href="/module2">Module 2</a>
+        <a href="/module3">Module 3</a>
+    </nav>
+</header>
+<section class="hero">
+
+    <div class="hero-left">
+        <p class="tag">CLINICAL AI PLATFORM</p>
+
+        <h1>
+            Smarter Healthcare <br>
+            with AI Precision
+        </h1>
+
+        <p class="desc">
+            Analyze health risks, detect tumors, and get real-time clinical guidance —
+            all in one intelligent platform.
+        </p>
+
+        <div class="btn-group">
+            <a href="/module1" class="btn primary">Start Risk Analysis</a>
+            <a href="/module2" class="btn secondary">Analyze MRI</a>
+            <a href="/module3" class="btn outline">Ask AI</a>
+        </div>
+    </div>
+
+    <div class="info-card">
+    <h3>📊 Platform Overview</h3>
+    <ul>
+        <li><b>3</b> Integrated Modules</li>
+        <li>Chronic Disease Risk Prediction</li>
+        <li>MRI-based Tumor Detection</li>
+        <li>AI-powered Clinical Assistant</li>
+        <li>Real-time Data Processing</li>
+        <li>End-to-End Healthcare Workflow</li>
+        <li><b>24/7</b> Intelligent Support</li>
+    </ul>
+</div>
+
+</section>
+
+<section class="section highlight">
+
+    <h2>Why This Platform?</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>⚡ Fast AI Decisions</h3>
+            <p>Get instant predictions powered by trained machine learning models.</p>
+        </div>
+
+        <div class="card">
+            <h3>🧠 Explainable Results</h3>
+            <p>Understand not just the result, but the reasoning behind it.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔗 Unified Workflow</h3>
+            <p>From data input to diagnosis — everything in one place.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>Quick Start</h2>
+
+    <div class="card-grid">
+
+        <div class="card step-card">
+            <span class="step">Step 1</span>
+            <h3>Enter Patient Data</h3>
+            <p>Fill clinical inputs to assess disease risk.</p>
+            <a href="/module1" class="card-btn">Start →</a>
+        </div>
+
+        <div class="card step-card">
+            <span class="step">Step 2</span>
+            <h3>Upload MRI Scan</h3>
+            <p>Analyze brain scans for tumor detection.</p>
+            <a href="/module2" class="card-btn">Upload →</a>
+        </div>
+
+        <div class="card step-card">
+            <span class="step">Step 3</span>
+            <h3>Ask AI Assistant</h3>
+            <p>Get guidance and follow-up suggestions.</p>
+            <a href="/module3" class="card-btn">Ask →</a>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

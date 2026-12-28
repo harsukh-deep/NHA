@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinical Chat Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.svg') }}">
+    </div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/module1">Module 1</a>
+        <a href="/module2">Module 2</a>
+        <a class="active" href="/module3">Module 3</a>
+    </nav>
+</header>
+
+<section class="module-hero">
+    <h1>Clinical Chat Assistant</h1>
+    <p>Ask health-related questions and receive AI-guided responses.</p>
+</section>
+
+<div class="chat-container">
+
+<div id="chat-box" class="chat-box">
+    <div class="message bot">Hello! How can I assist you today?</div>
+</div>
+
+<div class="chat-input-bar">
+    <input id="user-input" type="text" placeholder="Ask your health question..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+</div>
+
+<script>
+function sendMessage() {
+    const input = document.getElementById("user-input");
+    const chatBox = document.getElementById("chat-box");
+
+    let message = input.value.trim();
+    if (!message) return;
+
+    chatBox.innerHTML += `<div class="message user">${message}</div>`;
+    input.value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: message})
+    })
+    .then(res => res.json())
+    .then(data => {
+        let formatted = marked.parse(data.reply);
+        chatBox.innerHTML += `<div class="message bot">${formatted}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    })
+    .catch(() => {
+        chatBox.innerHTML += `<div class="message bot">Error connecting to server.</div>`;
+    });
+}
+
+document.getElementById("user-input").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+window.onload = function() {
+    const context = localStorage.getItem("chat_context");
+
+    if (context) {
+        document.getElementById("user-input").value = context;
+        sendMessage();
+        localStorage.removeItem("chat_context");
+    }
+}
+</script>
+
+</body>
+</html>

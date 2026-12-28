@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Module 1 - Risk Predictor</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+.hidden-help{
+    display: none;
+}
+
+.hidden-help.show{
+    display: block;
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.svg') }}">
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a class="active" href="/module1">Module 1</a>
+        <a href="/module2">Module 2</a>
+        <a href="/module3">Module 3</a>
+    </nav>
+</header>
+
+<section class="module-hero">
+    <h1>Chronic Heart Risk Predictor</h1>
+    <p>Enter patient clinical details to estimate cardiovascular risk</p>
+</section>
+
+<div class="help-toggle" onclick="toggleHelp()">
+    ℹ️ Explain Inputs
+</div>
+
+<section class="form-section">
+<div class="card">
+
+<h2>Patient Clinical Data</h2>
+
+<form id="risk-form" class="form-grid">
+
+<input name="age" placeholder="Age (years)" required>
+
+<select name="sex">
+<option value="1">Male</option>
+<option value="0">Female</option>
+</select>
+
+<select name="cp">
+<option value="0">Chest Pain: Typical Angina</option>
+<option value="1">Chest Pain: Atypical Angina</option>
+<option value="2">Chest Pain: Non-anginal</option>
+<option value="3">Chest Pain: Asymptomatic</option>
+</select>
+
+<input name="trestbps" placeholder="Resting Blood Pressure" required>
+
+<input name="chol" placeholder="Cholesterol" required>
+
+<select name="fbs">
+<option value="1">Sugar > 120</option>
+<option value="0">Normal Sugar</option>
+</select>
+
+<select name="restecg">
+<option value="0">ECG Normal</option>
+<option value="1">ST-T abnormality</option>
+<option value="2">Left ventricular hypertrophy</option>
+</select>
+
+<input name="thalach" placeholder="Max Heart Rate" required>
+
+<select name="exang">
+<option value="1">Exercise Angina Yes</option>
+<option value="0">No</option>
+</select>
+
+<input name="oldpeak" placeholder="ST Depression" required>
+
+<select name="slope">
+<option value="0">Upsloping</option>
+<option value="1">Flat</option>
+<option value="2">Downsloping</option>
+</select>
+
+<select name="ca">
+<option value="0">0 vessels</option>
+<option value="1">1 vessel</option>
+<option value="2">2 vessels</option>
+<option value="3">3 vessels</option>
+</select>
+
+<select name="thal">
+<option value="1">Normal</option>
+<option value="2">Fixed defect</option>
+<option value="3">Reversible defect</option>
+</select>
+
+<button type="submit" class="btn primary full">
+    Analyze Risk
+</button>
+
+</form>
+
+
+<div id="helpBox" class="hidden-help">
+
+<h3>Input Guide (Simple Explanation)</h3>
+
+<div class="help-grid">
+
+    <div class="help-item">
+        <h4>Age</h4>
+        <p>Your age in years.</p>
+        <span>Normal: 18 – 65+</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Gender</h4>
+        <p>Your biological sex.</p>
+    </div>
+
+    <div class="help-item">
+        <h4>Chest Pain Type</h4>
+        <p>Type of chest discomfort.</p>
+        <span>0 = Typical pain, 3 = No pain</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Blood Pressure</h4>
+        <p>Pressure in arteries.</p>
+        <span>Normal: 90–120 mm Hg</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Cholesterol</h4>
+        <p>Fat level in blood.</p>
+        <span>Normal: < 200 mg/dl</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Fasting Blood Sugar</h4>
+        <p>Blood sugar level.</p>
+        <span>Normal: < 120 mg/dl</span>
+    </div>
+
+    <div class="help-item">
+        <h4>ECG Result</h4>
+        <p>Heart electrical activity.</p>
+        <span>0 = Normal</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Max Heart Rate</h4>
+        <p>Highest heart rate during exercise.</p>
+        <span>Normal: 120–200 bpm</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Exercise Angina</h4>
+        <p>Chest pain during exercise.</p>
+        <span>No = Healthy sign</span>
+    </div>
+
+    <div class="help-item">
+        <h4>ST Depression</h4>
+        <p>Heart stress indicator.</p>
+        <span>Normal: 0</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Slope</h4>
+        <p>Heart response pattern.</p>
+        <span>0 = Good</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Major Vessels (CA)</h4>
+        <p>Blocked vessels count.</p>
+        <span>0 = Healthy</span>
+    </div>
+
+    <div class="help-item">
+        <h4>Thalassemia (Thal)</h4>
+        <p>Blood disorder indicator.</p>
+        <span>1 = Normal</span>
+    </div>
+
+</div>
+</div>
+
+
+<div id="risk-output" class="result-card hidden">
+
+    <h3>Prediction Result</h3>
+
+    <button onclick="explainResult()" class="btn primary">
+        Explain with AI
+    </button>
+
+    <div id="risk-summary"></div>
+
+</div>
+
+</div>
+</section>
+
+<script>
+
+function toggleHelp() {
+    const helpBox = document.getElementById("helpBox");
+    helpBox.classList.toggle("show");
+}
+
+document.getElementById("risk-form").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    const res = await fetch("/predict_risk", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await res.json();
+
+    const output = document.getElementById("risk-summary");
+    const card = document.getElementById("risk-output");
+
+    output.innerHTML = `
+        <p>
+            <strong>Risk Level:</strong>
+            <span id="risk-level">${data.level}</span>
+        </p>
+
+        <p>
+            <strong>Probability:</strong>
+            <span id="risk-value">${data.probability}%</span>
+        </p>
+    `;
+
+    card.classList.remove("hidden");
+
+});
+
+function explainResult() {
+
+    const riskEl = document.getElementById("risk-value");
+    const levelEl = document.getElementById("risk-level");
+
+    if (!riskEl || !levelEl) {
+        alert("Please calculate risk first!");
+        return;
+    }
+
+    const risk = riskEl.innerText;
+    const level = levelEl.innerText;
+
+    const message =
+        `My heart disease risk is ${level} (${risk}). What should I do?`;
+
+    localStorage.setItem("chat_context", message);
+
+    window.location.href = "/module3";
+}
+
+</script>
+
+</body>
+</html>
